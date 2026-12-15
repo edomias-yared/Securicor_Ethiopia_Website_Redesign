@@ -6,7 +6,7 @@
 <title>Contact | Securicor Ethiopia</title>
 <meta name="description" content="Contact Securicor Ethiopia in Addis Ababa.">
 <link rel="icon" href="img/shield.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap">
 <style>
 body{margin:0;font-family:'Archivo',system-ui,sans-serif;color:#171B33;background:#fff;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:#1E2A8C}a:hover{color:#2B3AAE}
@@ -308,15 +308,15 @@ ul>.reveal:nth-child(3n+2),.cell-grid>.reveal:nth-child(3n+2){animation-range:en
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)"><a class="btn btn-red" href="tel:+251115503772">Call the head office</a><a class="btn btn-white" href="mailto:securicorethiopiaplc1990@gmail.com">Email us</a></div>
     </div>
 
-    <form id="enquiry" class="reveal" novalidate style="flex:7 1 440px;background:#F4F5F9;padding:clamp(24px,4vw,44px);border-top:4px solid #1E2A8C;border-radius:20px;box-sizing:border-box" aria-label="Enquiry form">
+    <form id="enquiry" class="reveal" novalidate="" style="flex:7 1 440px;background:#F4F5F9;padding:clamp(24px,4vw,44px);border-top:4px solid #1E2A8C;border-radius:20px;box-sizing:border-box" aria-label="Enquiry form">
       <h2 style="font-size:clamp(26px,3vw,36px);margin-bottom:8px">Send an enquiry</h2>
       <p style="font-size:15px;color:#596079;margin-bottom:26px">Fields marked * are required.</p>
       <div style="display:flex;flex-wrap:wrap;gap:0 16px">
-        <div style="flex:1 1 220px;margin-bottom:20px"><label for="f-name" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Your name *</label><input id="f-name" class="inp" autocomplete="name" required onInput="{{setName}}" aria-invalid="{{errNameInv}}" aria-describedby="f-name-err" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:13px 14px;border:1px solid #B9BED0;border-radius:8px;background:#fff"><sc-if value="{{errName}}" hint-placeholder-val="{{ false }}"><p id="f-name-err" class="ferr">Enter your name.</p></sc-if></div>
+        <div style="flex:1 1 220px;margin-bottom:20px"><label for="f-name" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Your name *</label><input id="f-name" class="inp" autocomplete="name" required="" onInput="{{setName}}" aria-invalid="{{errNameInv}}" aria-describedby="f-name-err" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:13px 14px;border:1px solid #B9BED0;border-radius:8px;background:#fff"><sc-if value="{{errName}}" hint-placeholder-val="{{ false }}"><p id="f-name-err" class="ferr">Enter your name.</p></sc-if></div>
         <div style="flex:1 1 220px;margin-bottom:20px"><label for="f-org" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Organisation</label><input id="f-org" class="inp" autocomplete="organization" onInput="{{setOrg}}" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:13px 14px;border:1px solid #B9BED0;border-radius:8px;background:#fff"></div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:0 16px">
-        <div style="flex:1 1 220px;margin-bottom:20px"><label for="f-email" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Email *</label><input id="f-email" class="inp" type="email" autocomplete="email" inputmode="email" required onInput="{{setEmail}}" aria-invalid="{{errEmailInv}}" aria-describedby="f-email-err" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:13px 14px;border:1px solid #B9BED0;border-radius:8px;background:#fff"><sc-if value="{{errEmail}}" hint-placeholder-val="{{ false }}"><p id="f-email-err" class="ferr">Enter a valid email address, like name@example.com.</p></sc-if></div>
+        <div style="flex:1 1 220px;margin-bottom:20px"><label for="f-email" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Email *</label><input id="f-email" class="inp" type="email" autocomplete="email" inputmode="email" required="" onInput="{{setEmail}}" aria-invalid="{{errEmailInv}}" aria-describedby="f-email-err" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:13px 14px;border:1px solid #B9BED0;border-radius:8px;background:#fff"><sc-if value="{{errEmail}}" hint-placeholder-val="{{ false }}"><p id="f-email-err" class="ferr">Enter a valid email address, like name@example.com.</p></sc-if></div>
         <div style="flex:1 1 220px;margin-bottom:20px"><label for="f-phone" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Phone</label><input id="f-phone" class="inp" type="tel" autocomplete="tel" inputmode="tel" onInput="{{setPhone}}" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:13px 14px;border:1px solid #B9BED0;border-radius:8px;background:#fff"></div>
       </div>
       <div style="margin-bottom:20px"><label for="f-svc" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Service you need</label>
@@ -327,7 +327,7 @@ ul>.reveal:nth-child(3n+2),.cell-grid>.reveal:nth-child(3n+2){animation-range:en
           <option value="Cleaning and operational support">Cleaning and operational support</option>
           <option value="Several services">Several services</option>
         </select></div>
-      <div style="margin-bottom:24px"><label for="f-msg" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Tell us about your site *</label><textarea id="f-msg" class="inp" required onInput="{{setMessage}}" aria-invalid="{{errMessageInv}}" aria-describedby="f-msg-err" placeholder="Location, type of premises, and the cover you need" style="width:100%;box-sizing:border-box;min-height:150px;font:inherit;font-size:17px;padding:13px 14px;border:1px solid #B9BED0;border-radius:8px;background:#fff;resize:vertical"></textarea><sc-if value="{{errMessage}}" hint-placeholder-val="{{ false }}"><p id="f-msg-err" class="ferr">Tell us briefly what you need.</p></sc-if></div>
+      <div style="margin-bottom:24px"><label for="f-msg" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Tell us about your site *</label><textarea id="f-msg" class="inp" required="" onInput="{{setMessage}}" aria-invalid="{{errMessageInv}}" aria-describedby="f-msg-err" placeholder="Location, type of premises, and the cover you need" style="width:100%;box-sizing:border-box;min-height:150px;font:inherit;font-size:17px;padding:13px 14px;border:1px solid #B9BED0;border-radius:8px;background:#fff;resize:vertical"></textarea><sc-if value="{{errMessage}}" hint-placeholder-val="{{ false }}"><p id="f-msg-err" class="ferr">Tell us briefly what you need.</p></sc-if></div>
       <a class="btn btn-red" href="{{sendHref}}" onClick="{{onSend}}" style="min-height:56px;padding:0 30px">Send enquiry</a>
       <p role="status" aria-live="polite" style="font-size:14.5px;margin-top:14px;color:{{statusColor}};font-weight:{{statusWeight}}">{{statusText}}</p>
     </form>

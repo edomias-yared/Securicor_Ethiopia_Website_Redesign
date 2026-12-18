@@ -118,6 +118,11 @@ ul>.reveal:nth-child(3n+2),.cell-grid>.reveal:nth-child(3n+2){animation-range:en
 .why-feature .why-ic{width:42px;height:42px}
 @media (max-width:960px){.why-panels{grid-template-columns:1fr;padding:0}.why-feature{margin:0}}
 .tabcard{border:1.5px solid rgba(30,42,140,.45);box-shadow:0 0 0 5px rgba(30,42,140,.06)}.tabcard:hover{border-color:#1E2A8C}.tabcard[aria-selected="true"]{border-color:#0D1238}
+/* Global sticky navigation: one rule set for every page. Desktop keeps position:sticky; phones and tablets (where the menu button shows) use position:fixed, with the page offset by the bar's height so nothing sits underneath it. */
+:root{--nav-h:81px}
+.site-header{position:-webkit-sticky;position:sticky;top:0;z-index:1000}
+html{scroll-padding-top:calc(var(--nav-h) + 16px)}
+@media (max-width:960px){.site-header{position:fixed;top:0;left:0;right:0;width:100%}.page-in{padding-top:var(--nav-h)}.site-header nav.mob{max-height:calc(100vh - var(--nav-h));max-height:calc(100dvh - var(--nav-h));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}}
 .media{overflow:hidden}.media>*{transition:transform 1s cubic-bezier(.2,.7,.2,1)}.media:hover>*,.card:hover .media>*{transform:scale(1.035)}.card{transition:border-color .25s ease,box-shadow .3s ease}.card:hover{border-top-color:#D42A2F!important;box-shadow:0 24px 48px -28px rgba(13,18,56,.35)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes settle{from{transform:scale(1.07)}to{transform:none}}@keyframes marquee{to{transform:translateX(-50%)}}
 .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}.settle{animation:settle 2s cubic-bezier(.2,.7,.2,1) both}
@@ -131,7 +136,7 @@ ul>.reveal:nth-child(3n+2),.cell-grid>.reveal:nth-child(3n+2){animation-range:en
 <body>
 <div id="page"><div class="page-in" style="width:100%;min-height:100vh;background:#fff">
 
-<header style="position:sticky;top:0;z-index:20">
+<header class="site-header">
   <div style="background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid #E3E5EE">
     <div class="wrap" style="display:flex;align-items:center;gap:24px;min-height:80px">
       <a href="./" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#0D1238;margin-right:auto">
@@ -242,7 +247,7 @@ ul>.reveal:nth-child(3n+2),.cell-grid>.reveal:nth-child(3n+2){animation-range:en
 </div></div>
 <template id="page-template"><div class="page-in" style="width:100%;min-height:100vh;background:#fff">
 
-<header style="position:sticky;top:0;z-index:20">
+<header class="site-header">
   <div style="background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid #E3E5EE">
     <div class="wrap" style="display:flex;align-items:center;gap:24px;min-height:80px">
       <a href="./" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#0D1238;margin-right:auto">

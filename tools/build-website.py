@@ -9,7 +9,7 @@ PAGES = {'Main':('index','Securicor Ethiopia | Security guards, CCTV and facilit
  'Founders':('founders','Founders | Securicor Ethiopia','The founder of Securicor Ethiopia P.L.C.'),
  'Contact':('contact','Contact | Securicor Ethiopia','Contact Securicor Ethiopia in Addis Ababa.')}
 NAMES = {'The World Bank':'worldbank','UNOPS':'unops','World Food Programme':'wfp','IFRC':'ifrc','Food and Agriculture Organization of the United Nations':'fao','JICA':'jica','JSI Research & Training Institute':'jsi','Catholic Relief Services':'crs','Equip Ministries International':'equip','Peace Corps':'peacecorps','Horn of Africa Evangelical Mission Engagers':'unknownB','Client organisation':'unknownA','Royal Embassy of Saudi Arabia':'saudi','Embassy of the State of Libya':'libya','Bolivarian Republic of Venezuela':'venezuela','Republic of Kenya':'kenya','Republic of Namibia':'namibia','Republic of Malawi':'malawi','Kenya Airways':'kenyaairways','Safaricom':'safaricom','Dangote Cement':'dangote','National Cement':'nationalcement','SBI Holdings':'sbi','Wingu Africa':'wingu','Raxio':'raxio','Nunhems':'nunhems','Tide':'tide','NK Design':'nk','Puls Trading':'puls','Beker':'beker','ABH':'abh','Freighters International (Pabome) PLC':'freighters','Komari Beverage':'komari','ICS Addis':'ics','Tuba Media Productions':'media'}
-BLOB = {'1db01ceb61acb5d83c11e3f30c866c18':'shield.png','6a7a305723533f266c251308f0581e98':'p9923.webp','a478de463fb85e6c692335f33e4b7caa':'security-shoulder-patch.webp','4f4ef27f65c3063298cfa424f4659ac9':'cctv-camera.webp','3b3d4d8ac2260f226713cbb4e322dc37':'p9929.webp','9e17c3c36505cdbff19cde51b91e384f':'p9800.webp','771aceb3f42271b329162504616d849b':'p9918.webp'}
+BLOB = {'1db01ceb61acb5d83c11e3f30c866c18':'shield.webp','6a7a305723533f266c251308f0581e98':'p9923.webp','a478de463fb85e6c692335f33e4b7caa':'security-shoulder-patch.webp','4f4ef27f65c3063298cfa424f4659ac9':'cctv-camera.webp','3b3d4d8ac2260f226713cbb4e322dc37':'p9929.webp','9e17c3c36505cdbff19cde51b91e384f':'p9800.webp','771aceb3f42271b329162504616d849b':'p9918.webp'}
 src = {p:(SRC/f'{p}.dc.html').read_text() for p in PAGES}
 for s in src.values():
     for n,b in re.findall(r'"name": "([^"]*)", "src": "/_blob/(\w+)"', s): BLOB[b] = f'logos/{NAMES[n]}.webp'
@@ -27,7 +27,9 @@ def page(p, pre):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" href="img/shield.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta name="theme-color" content="#0D1238">
 {head}
 </head>
 <body>

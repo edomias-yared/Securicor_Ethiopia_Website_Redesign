@@ -125,6 +125,8 @@ ul>.reveal:nth-child(3n+2),.cell-grid>.reveal:nth-child(3n+2){animation-range:en
 .site-header{position:-webkit-sticky;position:sticky;top:0;z-index:1000}
 html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 @media (max-width:960px){.site-header{position:fixed;top:0;left:0;right:0;width:100%}.page-in{padding-top:var(--nav-h)}.site-header nav.mob{max-height:calc(100vh - var(--nav-h));max-height:calc(100dvh - var(--nav-h));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}}
+/* Audit fixes: skip link, and larger touch areas for small inline text links (an invisible pseudo-element, so the layout and look do not change). */
+.skip{position:absolute;left:12px;top:-80px;z-index:1100;background:#0D1238;color:#fff;font-weight:700;padding:12px 18px;border-radius:10px;text-decoration:none}.skip:focus{top:12px}#main:focus{outline:none}.tap{position:relative}.tap::before{content:"";position:absolute;inset:-6px -4px}
 .media{overflow:hidden}.media>*{transition:transform 1s cubic-bezier(.2,.7,.2,1)}.media:hover>*,.card:hover .media>*{transform:scale(1.035)}.card{transition:border-color .25s ease,box-shadow .3s ease}.card:hover{border-top-color:#D42A2F!important;box-shadow:0 24px 48px -28px rgba(13,18,56,.35)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes settle{from{transform:scale(1.07)}to{transform:none}}@keyframes marquee{to{transform:translateX(-50%)}}
 .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}.settle{animation:settle 2s cubic-bezier(.2,.7,.2,1) both}
@@ -136,6 +138,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 </style>
 </helmet>
 <div class="page-in" style="width:100%;min-height:100vh;background:#fff">
+<a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
   <div style="background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid #E3E5EE">
@@ -172,6 +175,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
     </sc-if>
   </div>
 </header>
+<main id="main" tabindex="-1">
 
 <section style="position:relative;background:linear-gradient(135deg,#1C2775 0%,#0D1238 52%,#070A26 100%);overflow:hidden">
   <div class="tex tex-hatch">
@@ -184,7 +188,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
         <a class="btn btn-red" href="Contact.dc.html" style="min-height:58px;padding:0 32px;font-size:17px">Contact our team</a>
         <a class="btn btn-white" href="Services.dc.html" style="min-height:58px;padding:0 28px;font-size:17px">Explore our services</a>
       </div>
-      <p class="rise d3" style="margin-top:18px;font-size:15px;color:#AEB6E8">Or call our head office on <a class="ul" href="tel:+251115503772" style="color:#fff;font-size:15px">+251 11 550 3772</a></p>
+      <p class="rise d3" style="margin-top:18px;font-size:15px;color:#AEB6E8">Or call our head office on <a class="ul tap" href="tel:+251115503772" style="color:#fff;font-size:15px">+251 11 550 3772</a></p>
       <ul class="rise d4 svc-glass">
         <li><a class="hero-svc" href="Services.dc.html"><span style="flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(212,42,47,.55);background:rgba(212,42,47,.12);color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"></path><path d="M9 12l2.2 2.2L15.5 10"></path></svg></span><span style="font-size:15px;font-weight:600;line-height:1.3">Security guard services</span></a></li>
         <li><a class="hero-svc" href="Services.dc.html"><span style="flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(212,42,47,.55);background:rgba(212,42,47,.12);color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="7" rx="1.5"></rect><path d="M15 8.5l5-2v6l-5-2"></path><path d="M8 13v5M5 18h6"></path></svg></span><span style="font-size:15px;font-weight:600;line-height:1.3">CCTV and technical security</span></a></li>
@@ -221,7 +225,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
       <h2 style="font-size:clamp(30px,3.4vw,48px)">Security, cleaning and site support from one accountable partner.</h2>
       <p style="font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:#596079;margin-top:24px">We keep workplaces, institutions and homes safe, clean and running smoothly, so you can focus on your own work.</p>
       <p style="margin-top:18px;max-width:60ch">Securicor Ethiopia P.L.C is a private limited company built on the command and training experience of its founder. Today our guards, technicians and support staff serve diplomatic missions, UN agencies, NGOs and companies, with a firm commitment to quality, safety and customer satisfaction.</p>
-      <div style="margin-top:32px"><a class="ul" href="About.dc.html" style="color:#1E2A8C;font-size:16px">More about Securicor</a></div>
+      <div style="margin-top:32px"><a class="ul tap" href="About.dc.html" style="color:#1E2A8C;font-size:16px">More about Securicor</a></div>
     </div>
   </div>
 </section>
@@ -266,7 +270,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
   </div>
   <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;font-size:15px;color:#596079">
     <span>35 clients across international organisations, embassies and companies.</span>
-    <a class="ul" href="About.dc.html" style="color:#1E2A8C;font-size:15.5px">See the full client list</a>
+    <a class="ul tap" href="About.dc.html" style="color:#1E2A8C;font-size:15.5px">See the full client list</a>
   </div>
 </section>
 
@@ -356,13 +360,14 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
       <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:36px"><a class="btn btn-red" href="Contact.dc.html" style="min-height:56px;padding:0 30px">Contact our team</a><a class="btn btn-white" href="tel:+251115503772" style="min-height:56px">Call +251 11 550 3772</a></div>
     </div>
     <ul style="flex:1 1 300px;font-size:17px">
-      <li style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,.22)"><span style="display:block;font-size:14px;color:#C3C9FF">Mobile</span><a href="tel:+251929918261" style="color:#fff;font-weight:700;text-decoration:none">+251 92 991 8261</a></li>
-      <li style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,.22)"><span style="display:block;font-size:14px;color:#C3C9FF">Email</span><a href="mailto:securicorethiopiaplc1990@gmail.com" style="color:#fff;font-weight:700;text-decoration:none;word-break:break-all">securicorethiopiaplc1990@gmail.com</a></li>
+      <li style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,.22)"><span style="display:block;font-size:14px;color:#C3C9FF">Mobile</span><a class="tap" href="tel:+251929918261" style="color:#fff;font-weight:700;text-decoration:none">+251 92 991 8261</a></li>
+      <li style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,.22)"><span style="display:block;font-size:14px;color:#C3C9FF">Email</span><a class="tap" href="mailto:securicorethiopiaplc1990@gmail.com" style="color:#fff;font-weight:700;text-decoration:none;word-break:break-all">securicorethiopiaplc1990@gmail.com</a></li>
       <li style="padding:14px 0;border-bottom:1px solid rgba(255,255,255,.22)"><span style="display:block;font-size:14px;color:#C3C9FF">Head office</span><span style="color:#fff">Welosefer, Kirkos, Addis Ababa</span></li>
     </ul>
   </div>
 </section>
 
+</main>
 <footer class="tex tex-lines" style="background:linear-gradient(180deg,#0D1238 0%,#05071C 100%);color:#AEB6E8;font-size:15.5px">
   <div class="wrap foot-grid" style="padding-top:64px;padding-bottom:56px">
     <div class="foot-brand">

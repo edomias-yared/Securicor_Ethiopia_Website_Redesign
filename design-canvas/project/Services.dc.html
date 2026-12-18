@@ -125,6 +125,8 @@ ul>.reveal:nth-child(3n+2),.cell-grid>.reveal:nth-child(3n+2){animation-range:en
 .site-header{position:-webkit-sticky;position:sticky;top:0;z-index:1000}
 html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 @media (max-width:960px){.site-header{position:fixed;top:0;left:0;right:0;width:100%}.page-in{padding-top:var(--nav-h)}.site-header nav.mob{max-height:calc(100vh - var(--nav-h));max-height:calc(100dvh - var(--nav-h));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}}
+/* Audit fixes: skip link, and larger touch areas for small inline text links (an invisible pseudo-element, so the layout and look do not change). */
+.skip{position:absolute;left:12px;top:-80px;z-index:1100;background:#0D1238;color:#fff;font-weight:700;padding:12px 18px;border-radius:10px;text-decoration:none}.skip:focus{top:12px}#main:focus{outline:none}.tap{position:relative}.tap::before{content:"";position:absolute;inset:-6px -4px}
 .media{overflow:hidden}.media>*{transition:transform 1s cubic-bezier(.2,.7,.2,1)}.media:hover>*,.card:hover .media>*{transform:scale(1.035)}.card{transition:border-color .25s ease,box-shadow .3s ease}.card:hover{border-top-color:#D42A2F!important;box-shadow:0 24px 48px -28px rgba(13,18,56,.35)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes settle{from{transform:scale(1.07)}to{transform:none}}@keyframes marquee{to{transform:translateX(-50%)}}
 .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}.settle{animation:settle 2s cubic-bezier(.2,.7,.2,1) both}
@@ -136,6 +138,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 </style>
 </helmet>
 <div class="page-in" style="width:100%;min-height:100vh;background:#fff">
+<a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
   <div style="background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid #E3E5EE">
@@ -172,10 +175,11 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
     </sc-if>
   </div>
 </header>
+<main id="main" tabindex="-1">
 
 <section class="tex tex-lines" style="background:linear-gradient(135deg,#1C2775 0%,#0D1238 52%,#070A26 100%);border-bottom:6px solid #D42A2F">
   <div class="wrap" style="padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(56px,7vw,96px)">
-    <p class="rise" style="font-size:14px;color:#AEB6E8;margin-bottom:28px"><a href="Main.dc.html" style="color:#DCE0FF">Home</a> / Services</p>
+    <p class="rise" style="font-size:14px;color:#AEB6E8;margin-bottom:28px"><a class="tap" href="Main.dc.html" style="color:#DCE0FF">Home</a> / Services</p>
     <h1 class="rise d1" style="font-size:clamp(34px,5.4vw,72px);max-width:17ch;color:#fff">Services tailored to every site we protect</h1>
     <p class="rise d2" style="font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:#C9CDE6;max-width:56ch;margin-top:24px">A full spectrum of security, technical, cleaning and operational services for businesses, institutions and residential properties. Take one service, or combine them under a single contract.</p>
   </div>
@@ -183,16 +187,16 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 
 <section id="svc" class="tex tex-dots-l" style="padding:clamp(56px,6vw,80px) 0 clamp(88px,10vw,144px);scroll-margin-top:120px">
   <div class="wrap">
-    <div role="tablist" aria-label="Services" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:24px">
-      <button class="tabcard" type="button" role="tab" aria-selected="{{selGuarding}}" onClick="{{showGuarding}}">
+    <div role="tablist" aria-label="Services" onKeyDown="{{svcKeys}}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:24px">
+      <button class="tabcard" type="button" role="tab" id="tab-guarding" aria-controls="panel-guarding" aria-selected="{{selGuarding}}" tabindex="{{tiGuarding}}" onClick="{{showGuarding}}">
         <span class="tabcard-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"></path><path d="M9 12l2.2 2.2L15.5 10"></path></svg></span>
         <span style="display:flex;flex-direction:column;gap:6px;text-align:left"><span style="font-size:19px;font-weight:700;font-stretch:110%;line-height:1.2">Security guard services</span><span class="tabcard-sub" style="font-size:15px;line-height:1.45">Guarding, property protection and security consulting</span></span>
       </button>
-      <button class="tabcard" type="button" role="tab" aria-selected="{{selTechnical}}" onClick="{{showTechnical}}">
+      <button class="tabcard" type="button" role="tab" id="tab-technical" aria-controls="panel-technical" aria-selected="{{selTechnical}}" tabindex="{{tiTechnical}}" onClick="{{showTechnical}}">
         <span class="tabcard-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="7" rx="1.5"></rect><path d="M15 8.5l5-2v6l-5-2"></path><path d="M8 13v5M5 18h6"></path></svg></span>
         <span style="display:flex;flex-direction:column;gap:6px;text-align:left"><span style="font-size:19px;font-weight:700;font-stretch:110%;line-height:1.2">CCTV and technical security</span><span class="tabcard-sub" style="font-size:15px;line-height:1.45">Site surveys through to installation and commissioning</span></span>
       </button>
-      <button class="tabcard" type="button" role="tab" aria-selected="{{selFacility}}" onClick="{{showFacility}}">
+      <button class="tabcard" type="button" role="tab" id="tab-facility" aria-controls="panel-facility" aria-selected="{{selFacility}}" tabindex="{{tiFacility}}" onClick="{{showFacility}}">
         <span class="tabcard-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6.3 6.3l2 2M15.7 15.7l2 2M6.3 17.7l2-2M15.7 8.3l2-2"></path><circle cx="12" cy="12" r="2.5"></circle></svg></span>
         <span style="display:flex;flex-direction:column;gap:6px;text-align:left"><span style="font-size:19px;font-weight:700;font-stretch:110%;line-height:1.2">Cleaning and operational support</span><span class="tabcard-sub" style="font-size:15px;line-height:1.45">Cleaning plus the everyday staff your site depends on</span></span>
       </button>
@@ -200,7 +204,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 
     <div style="background:#fff;border:1.5px solid rgba(30,42,140,.45);border-top:4px solid #1E2A8C;border-radius:20px;padding:clamp(24px,4vw,56px);box-shadow:0 0 0 6px rgba(30,42,140,.06),0 40px 80px -56px rgba(13,18,56,.35)">
     <sc-if value="{{isGuarding}}" hint-placeholder-val="{{ true }}">
-      <div class="rise" role="tabpanel" aria-label="Security guard services" style="display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,104px);align-items:center">
+      <div class="rise" role="tabpanel" id="panel-guarding" aria-labelledby="tab-guarding" tabindex="0" style="display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,104px);align-items:center">
         <div class="media panel-media" style="flex:1 1 380px;aspect-ratio:4/5;max-height:620px"><img src="/_blob/771aceb3f42271b329162504616d849b" alt="A Securicor guard in uniform standing at a building entrance" class="settle" style="width:100%;height:100%;object-fit:cover;object-position:50% 55%;display:block"></div>
         <div style="flex:1 1 420px">
           <h2 style="font-size:clamp(30px,3.4vw,48px);margin-bottom:24px">Security guard services</h2>
@@ -215,7 +219,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
     </sc-if>
 
     <sc-if value="{{isTechnical}}" hint-placeholder-val="{{ false }}">
-      <div class="rise" role="tabpanel" aria-label="CCTV and technical security" style="display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,104px);align-items:center">
+      <div class="rise" role="tabpanel" id="panel-technical" aria-labelledby="tab-technical" tabindex="0" style="display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,104px);align-items:center">
         <div class="media panel-media" style="flex:1 1 380px;aspect-ratio:4/5;max-height:620px"><img src="/_blob/4f4ef27f65c3063298cfa424f4659ac9" alt="Outdoor CCTV camera mounted on a wall among leaves" class="settle" style="width:100%;height:100%;object-fit:cover;object-position:52% 50%;display:block"></div>
         <div style="flex:1 1 420px">
           <h2 style="font-size:clamp(30px,3.4vw,48px);margin-bottom:24px">CCTV and technical security</h2>
@@ -229,7 +233,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
     </sc-if>
 
     <sc-if value="{{isFacility}}" hint-placeholder-val="{{ false }}">
-      <div class="rise" role="tabpanel" aria-label="Cleaning and operational support" style="display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,104px);align-items:center">
+      <div class="rise" role="tabpanel" id="panel-facility" aria-labelledby="tab-facility" tabindex="0" style="display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,104px);align-items:center">
         <div class="media panel-media" style="flex:1 1 380px;aspect-ratio:4/5;max-height:620px"><img src="/_blob/3b3d4d8ac2260f226713cbb4e322dc37" alt="A Securicor cleaning team member in uniform with cleaning equipment" class="settle" style="width:100%;height:100%;object-fit:cover;object-position:45% 60%;display:block"></div>
         <div style="flex:1 1 420px">
           <h2 style="font-size:clamp(30px,3.4vw,48px);margin-bottom:24px">Cleaning and operational support</h2>
@@ -279,6 +283,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
+</main>
 <footer class="tex tex-lines" style="background:linear-gradient(180deg,#0D1238 0%,#05071C 100%);color:#AEB6E8;font-size:15.5px">
   <div class="wrap foot-grid" style="padding-top:64px;padding-bottom:56px">
     <div class="foot-brand">
@@ -321,6 +326,18 @@ class Component extends DCLogic {
     return { menuOpen: o, menuClosed: !o, menuExpanded: o ? 'true' : 'false', menuLabel: o ? 'Close menu' : 'Open menu', toggleMenu: () => this.setState({ menu: !o }) };
   }
   initial() { return { tab: 'guarding' }; }
+  // Arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern).
+  tabKeys(order, cur, pick) {
+    return (e) => {
+      const i = order.indexOf(cur), last = order.length - 1;
+      const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: last }[e.key];
+      if (n === undefined) return;
+      e.preventDefault();
+      const j = (n + order.length) % order.length, list = e.currentTarget;
+      pick(order[j]);
+      setTimeout(() => { const t = list && list.querySelectorAll('[role="tab"]')[j]; if (t) t.focus(); }, 0);
+    };
+  }
   vals() {
     const t = this.state.tab;
     const go = (k) => () => this.setState({ tab: k });
@@ -328,6 +345,8 @@ class Component extends DCLogic {
       isGuarding: t === 'guarding', isTechnical: t === 'technical', isFacility: t === 'facility',
       selGuarding: t === 'guarding' ? 'true' : 'false', selTechnical: t === 'technical' ? 'true' : 'false', selFacility: t === 'facility' ? 'true' : 'false',
       showGuarding: go('guarding'), showTechnical: go('technical'), showFacility: go('facility'),
+      tiGuarding: t === 'guarding' ? '0' : '-1', tiTechnical: t === 'technical' ? '0' : '-1', tiFacility: t === 'facility' ? '0' : '-1',
+      svcKeys: this.tabKeys(['guarding', 'technical', 'facility'], t, (k) => this.setState({ tab: k })),
       guarding: ['Physical security guarding', 'Property protection', 'Protection for local and international staff', 'Security consulting for businesses'],
       technical: ['Site surveys', 'Supply of CCTV and security equipment', 'Installation', 'Testing and commissioning', 'Offices and warehouses', 'Residences, garages and depots'],
       facility: ['Cleaning', 'Loading and off-loading', 'Messenger services', 'Drivers', 'General maintenance', 'Switchboard operation', 'Gardening', 'Car wash']

@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About | Securicor Ethiopia</title>
 <meta name="description" content="About Securicor Ethiopia P.L.C, its locations and its clients.">
-<link rel="icon" href="img/shield.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta name="theme-color" content="#0D1238">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap">
 <style>
 body{margin:0;font-family:'Archivo',system-ui,sans-serif;color:#171B33;background:#fff;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -123,6 +125,8 @@ ul>.reveal:nth-child(3n+2),.cell-grid>.reveal:nth-child(3n+2){animation-range:en
 .site-header{position:-webkit-sticky;position:sticky;top:0;z-index:1000}
 html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 @media (max-width:960px){.site-header{position:fixed;top:0;left:0;right:0;width:100%}.page-in{padding-top:var(--nav-h)}.site-header nav.mob{max-height:calc(100vh - var(--nav-h));max-height:calc(100dvh - var(--nav-h));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}}
+/* Audit fixes: skip link, and larger touch areas for small inline text links (an invisible pseudo-element, so the layout and look do not change). */
+.skip{position:absolute;left:12px;top:-80px;z-index:1100;background:#0D1238;color:#fff;font-weight:700;padding:12px 18px;border-radius:10px;text-decoration:none}.skip:focus{top:12px}#main:focus{outline:none}.tap{position:relative}.tap::before{content:"";position:absolute;inset:-6px -4px}
 .media{overflow:hidden}.media>*{transition:transform 1s cubic-bezier(.2,.7,.2,1)}.media:hover>*,.card:hover .media>*{transform:scale(1.035)}.card{transition:border-color .25s ease,box-shadow .3s ease}.card:hover{border-top-color:#D42A2F!important;box-shadow:0 24px 48px -28px rgba(13,18,56,.35)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes settle{from{transform:scale(1.07)}to{transform:none}}@keyframes marquee{to{transform:translateX(-50%)}}
 .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.5s}.settle{animation:settle 2s cubic-bezier(.2,.7,.2,1) both}
@@ -135,12 +139,13 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 </head>
 <body>
 <div id="page"><div class="page-in" style="width:100%;min-height:100vh;background:#fff">
+<a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
   <div style="background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid #E3E5EE">
     <div class="wrap" style="display:flex;align-items:center;gap:24px;min-height:80px">
       <a href="./" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#0D1238;margin-right:auto">
-        <img src="img/shield.png" width="44" height="50" alt="Securicor shield logo" style="display:block;width:44px;height:auto">
+        <img src="img/shield.webp" width="44" height="50" alt="Securicor shield logo" style="display:block;width:44px;height:auto">
         <span style="font-weight:800;font-stretch:118%;font-size:18px;line-height:1.05">Securicor Ethiopia<span style="display:block;font-weight:600;font-stretch:100%;font-size:12.5px;color:#596079;margin-top:3px">Vigilant &amp; Valiant</span></span>
       </a>
       <nav class="nav desk" aria-label="Main">
@@ -160,10 +165,11 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
     
   </div>
 </header>
+<main id="main" tabindex="-1">
 
 <section class="tex tex-lines" style="background:linear-gradient(135deg,#1C2775 0%,#0D1238 52%,#070A26 100%);border-bottom:6px solid #D42A2F">
   <div class="wrap" style="padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(56px,7vw,96px)">
-    <p class="rise" style="font-size:14px;color:#AEB6E8;margin-bottom:28px"><a href="./" style="color:#DCE0FF">Home</a> / About</p>
+    <p class="rise" style="font-size:14px;color:#AEB6E8;margin-bottom:28px"><a class="tap" href="./" style="color:#DCE0FF">Home</a> / About</p>
     <h1 class="rise d1" style="font-size:clamp(34px,5.4vw,72px);max-width:17ch;color:#fff">A security company founded on command experience</h1>
     <p class="rise d2" style="font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:#C9CDE6;max-width:56ch;margin-top:24px">Since 1990 E.C., Securicor Ethiopia has provided safe and secure environments for its clients' businesses and homes.</p>
   </div>
@@ -269,18 +275,19 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
     </div>
     <div role="tablist" aria-label="Client categories" class="tabs-scroll" style="background:#fff;display:flex;flex-wrap:wrap;border-bottom:1px solid #D9DCE6;margin-bottom:8px">
       
-        <button class="tab" type="button" role="tab" aria-selected="true">All clients</button>
+        <button class="tab" type="button" role="tab" id="ctab-all" aria-controls="cpanel-all" aria-selected="true" tabindex="0">All clients</button>
       
-        <button class="tab" type="button" role="tab" aria-selected="false">International organisations</button>
+        <button class="tab" type="button" role="tab" id="ctab-orgs" aria-controls="cpanel-orgs" aria-selected="false" tabindex="-1">International organisations</button>
       
-        <button class="tab" type="button" role="tab" aria-selected="false">Embassies</button>
+        <button class="tab" type="button" role="tab" id="ctab-embassies" aria-controls="cpanel-embassies" aria-selected="false" tabindex="-1">Embassies</button>
       
-        <button class="tab" type="button" role="tab" aria-selected="false">Companies</button>
+        <button class="tab" type="button" role="tab" id="ctab-companies" aria-controls="cpanel-companies" aria-selected="false" tabindex="-1">Companies</button>
       
     </div>
     
       
-        <ul class="rise logo-grid" role="tabpanel" aria-label="All clients" style="display:grid;border-top:1px solid #EEF0F5;border-left:1px solid #EEF0F5">
+        <div role="tabpanel" id="cpanel-all" aria-labelledby="ctab-all" tabindex="0">
+        <ul class="rise logo-grid" role="list" style="display:grid;border-top:1px solid #EEF0F5;border-left:1px solid #EEF0F5">
           
             <li style="background:#fff;display:flex;align-items:center;justify-content:center;min-height:148px;padding:16px;box-sizing:border-box;border-bottom:1px solid #EEF0F5;border-right:1px solid #EEF0F5"><img src="img/logos/worldbank.webp" alt="The World Bank" loading="lazy" style="width:176px;height:36px;object-fit:contain;display:block"></li>
           
@@ -353,6 +360,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
             <li style="background:#fff;display:flex;align-items:center;justify-content:center;min-height:148px;padding:16px;box-sizing:border-box;border-bottom:1px solid #EEF0F5;border-right:1px solid #EEF0F5"><img src="img/logos/media.webp" alt="Tuba Media Productions" loading="lazy" style="width:74px;height:80px;object-fit:contain;display:block"></li>
           
         </ul>
+        </div>
       
     
       
@@ -378,7 +386,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 <section class="tex tex-dots" style="padding:clamp(72px,9vw,128px) 0">
   <div class="wrap">
     <div class="cta-card reveal">
-      <img class="cta-mark" src="img/shield.png" alt="" aria-hidden="true">
+      <img class="cta-mark" src="img/shield.webp" alt="" aria-hidden="true">
       <div class="cta-copy">
         <span aria-hidden="true" style="display:block;width:56px;height:4px;background:#D42A2F;margin-bottom:26px"></span>
         <h2 style="font-size:clamp(32px,3.8vw,54px);color:#fff;max-width:14ch">Let's talk about your site.</h2>
@@ -394,11 +402,12 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
+</main>
 <footer class="tex tex-lines" style="background:linear-gradient(180deg,#0D1238 0%,#05071C 100%);color:#AEB6E8;font-size:15.5px">
   <div class="wrap foot-grid" style="padding-top:64px;padding-bottom:56px">
     <div class="foot-brand">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
-        <img src="img/shield.png" width="52" height="59" alt="Securicor shield logo" style="display:block;width:52px;height:auto">
+        <img src="img/shield.webp" width="52" height="59" alt="Securicor shield logo" style="display:block;width:52px;height:auto">
         <b style="color:#fff;font-stretch:118%;font-size:19px;line-height:1.1">Securicor Ethiopia P.L.C<span style="display:block;font-weight:600;font-stretch:100%;font-size:13px;color:#AEB6E8;margin-top:3px">Vigilant &amp; Valiant</span></b>
       </div>
       <p style="max-width:36ch">Security, technical security and facility services. Licensed in Ethiopia since 1990 E.C.</p>
@@ -425,12 +434,13 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 
 </div></div>
 <template id="page-template"><div class="page-in" style="width:100%;min-height:100vh;background:#fff">
+<a class="skip" href="#main">Skip to main content</a>
 
 <header class="site-header">
   <div style="background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid #E3E5EE">
     <div class="wrap" style="display:flex;align-items:center;gap:24px;min-height:80px">
       <a href="./" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#0D1238;margin-right:auto">
-        <img src="img/shield.png" width="44" height="50" alt="Securicor shield logo" style="display:block;width:44px;height:auto">
+        <img src="img/shield.webp" width="44" height="50" alt="Securicor shield logo" style="display:block;width:44px;height:auto">
         <span style="font-weight:800;font-stretch:118%;font-size:18px;line-height:1.05">Securicor Ethiopia<span style="display:block;font-weight:600;font-stretch:100%;font-size:12.5px;color:#596079;margin-top:3px">Vigilant &amp; Valiant</span></span>
       </a>
       <nav class="nav desk" aria-label="Main">
@@ -461,10 +471,11 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
     </sc-if>
   </div>
 </header>
+<main id="main" tabindex="-1">
 
 <section class="tex tex-lines" style="background:linear-gradient(135deg,#1C2775 0%,#0D1238 52%,#070A26 100%);border-bottom:6px solid #D42A2F">
   <div class="wrap" style="padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(56px,7vw,96px)">
-    <p class="rise" style="font-size:14px;color:#AEB6E8;margin-bottom:28px"><a href="./" style="color:#DCE0FF">Home</a> / About</p>
+    <p class="rise" style="font-size:14px;color:#AEB6E8;margin-bottom:28px"><a class="tap" href="./" style="color:#DCE0FF">Home</a> / About</p>
     <h1 class="rise d1" style="font-size:clamp(34px,5.4vw,72px);max-width:17ch;color:#fff">A security company founded on command experience</h1>
     <p class="rise d2" style="font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:#C9CDE6;max-width:56ch;margin-top:24px">Since 1990 E.C., Securicor Ethiopia has provided safe and secure environments for its clients' businesses and homes.</p>
   </div>
@@ -568,18 +579,20 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
       <h2 style="flex:1 1 360px;font-size:clamp(30px,3.4vw,48px)">Our clients</h2>
       <p style="flex:1 1 420px;font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:#596079">International organisations, diplomatic missions and companies that have trusted Securicor with their people and premises.</p>
     </div>
-    <div role="tablist" aria-label="Client categories" class="tabs-scroll" style="background:#fff;display:flex;flex-wrap:wrap;border-bottom:1px solid #D9DCE6;margin-bottom:8px">
+    <div role="tablist" aria-label="Client categories" onKeyDown="{{catKeys}}" class="tabs-scroll" style="background:#fff;display:flex;flex-wrap:wrap;border-bottom:1px solid #D9DCE6;margin-bottom:8px">
       <sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
-        <button class="tab" type="button" role="tab" aria-selected="{{c.sel}}" onClick="{{c.pick}}">{{c.label}}</button>
+        <button class="tab" type="button" role="tab" id="{{c.tid}}" aria-controls="{{c.pid}}" aria-selected="{{c.sel}}" tabindex="{{c.ti}}" onClick="{{c.pick}}">{{c.label}}</button>
       </sc-for>
     </div>
     <sc-for list="{{panels}}" as="pn" hint-placeholder-count="1">
       <sc-if value="{{pn.on}}" hint-placeholder-val="{{ true }}">
-        <ul class="rise logo-grid" role="tabpanel" aria-label="{{pn.label}}" style="display:grid;border-top:1px solid #EEF0F5;border-left:1px solid #EEF0F5">
+        <div role="tabpanel" id="{{pn.pid}}" aria-labelledby="{{pn.tid}}" tabindex="0">
+        <ul class="rise logo-grid" role="list" style="display:grid;border-top:1px solid #EEF0F5;border-left:1px solid #EEF0F5">
           <sc-for list="{{pn.items}}" as="it" hint-placeholder-count="12">
             <li style="background:#fff;display:flex;align-items:center;justify-content:center;min-height:148px;padding:16px;box-sizing:border-box;border-bottom:1px solid #EEF0F5;border-right:1px solid #EEF0F5"><img src="{{it.src}}" alt="{{it.name}}" loading="lazy" style="{{it.style}}"></li>
           </sc-for>
         </ul>
+        </div>
       </sc-if>
     </sc-for>
   </div>
@@ -599,7 +612,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 <section class="tex tex-dots" style="padding:clamp(72px,9vw,128px) 0">
   <div class="wrap">
     <div class="cta-card reveal">
-      <img class="cta-mark" src="img/shield.png" alt="" aria-hidden="true">
+      <img class="cta-mark" src="img/shield.webp" alt="" aria-hidden="true">
       <div class="cta-copy">
         <span aria-hidden="true" style="display:block;width:56px;height:4px;background:#D42A2F;margin-bottom:26px"></span>
         <h2 style="font-size:clamp(32px,3.8vw,54px);color:#fff;max-width:14ch">Let's talk about your site.</h2>
@@ -615,11 +628,12 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
+</main>
 <footer class="tex tex-lines" style="background:linear-gradient(180deg,#0D1238 0%,#05071C 100%);color:#AEB6E8;font-size:15.5px">
   <div class="wrap foot-grid" style="padding-top:64px;padding-bottom:56px">
     <div class="foot-brand">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
-        <img src="img/shield.png" width="52" height="59" alt="Securicor shield logo" style="display:block;width:52px;height:auto">
+        <img src="img/shield.webp" width="52" height="59" alt="Securicor shield logo" style="display:block;width:52px;height:auto">
         <b style="color:#fff;font-stretch:118%;font-size:19px;line-height:1.1">Securicor Ethiopia P.L.C<span style="display:block;font-weight:600;font-stretch:100%;font-size:13px;color:#AEB6E8;margin-top:3px">Vigilant &amp; Valiant</span></b>
       </div>
       <p style="max-width:36ch">Security, technical security and facility services. Licensed in Ethiopia since 1990 E.C.</p>
@@ -671,10 +685,23 @@ class Component extends DCLogic {
     ];
     const cur = this.state.cat;
     return {
-      cats: defs.map((d) => ({ label: d.label, sel: d.id === cur ? 'true' : 'false', pick: () => this.setState({ cat: d.id }) })),
-      panels: defs.map((d) => ({ label: d.label, on: d.id === cur, items: d.items })),
+      cats: defs.map((d) => ({ label: d.label, tid: 'ctab-' + d.id, pid: 'cpanel-' + d.id, sel: d.id === cur ? 'true' : 'false', ti: d.id === cur ? '0' : '-1', pick: () => this.setState({ cat: d.id }) })),
+      catKeys: this.tabKeys(defs.map((d) => d.id), cur, (k) => this.setState({ cat: k })),
+      panels: defs.map((d) => ({ label: d.label, tid: 'ctab-' + d.id, pid: 'cpanel-' + d.id, on: d.id === cur, items: d.items })),
       places: ['Addis Ababa', 'Dire Dawa', 'Semera', 'Tigray', 'Amhara', 'Sidama', 'Oromia', 'Gambella'],
       why: ['End-to-end integrated services', 'Trained and verified professionals', 'Customised solutions for every industry', 'Uncompromising quality standards', '24/7 support and rapid response', 'A technology-driven approach', 'Compliance and safety first', 'Cost-effective without cutting corners', 'Eco-conscious operations', 'A reputation built on trust']
+    };
+  }
+  // Arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern).
+  tabKeys(order, cur, pick) {
+    return (e) => {
+      const i = order.indexOf(cur), last = order.length - 1;
+      const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: last }[e.key];
+      if (n === undefined) return;
+      e.preventDefault();
+      const j = (n + order.length) % order.length, list = e.currentTarget;
+      pick(order[j]);
+      setTimeout(() => { const t = list && list.querySelectorAll('[role="tab"]')[j]; if (t) t.focus(); }, 0);
     };
   }
   renderVals() {

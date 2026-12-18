@@ -21,6 +21,23 @@ The page loads the Archivo typeface from Google Fonts. Everything else (images, 
 ### About the design canvas files
 The `.dc.html` files are the source of the five-page design canvas built in Claude Design. They need the Claude Design runtime to render, so they won't open as ordinary web pages. Images inside them point to hosted asset URLs (`/_blob/...`); local copies of most of those images are in `assets/`. To ship the five pages as a production site, port them to static HTML or to a framework, using these files as the reference.
 
+### The static website (`website/`)
+`website/` is the five-page canvas built as plain static pages; Vercel serves it. Rebuild it after any change to `design-canvas/project/`:
+```
+pip install playwright && python3 -m playwright install chromium
+python3 tools/build-website.py
+```
+
+### QA checks
+Serve the site with `python3 -m http.server 4600 -d website`, then:
+```
+npm i axe-core
+python3 tools/qa/audit.py http://localhost:4600     # errors, 404s, overflow, images, text, axe, at 10 widths
+python3 tools/qa/interact2.py http://localhost:4600 # menu, tabs, contact form, keyboard focus
+python3 tools/qa/keys.py http://localhost:4600      # tab arrow keys, skip link, landmarks, touch areas
+```
+A clean `audit.py` run prints nothing.
+
 ## Brand system
 - **Colours:** navy `#0D1238`, Securicor blue `#1E2A8C`, red `#D42A2F`, white
 - **Type:** Archivo variable (wide 125 for display, normal width for body)

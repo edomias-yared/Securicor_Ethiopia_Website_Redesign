@@ -8,7 +8,12 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <meta name="theme-color" content="#0D1238">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Archivo (SIL Open Font License, fonts/OFL.txt), served from this site: no extra connections to Google Fonts on a first visit. */
+@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 body{margin:0;font-family:'Archivo',system-ui,sans-serif;color:#171B33;background:#fff;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:#1E2A8C}a:hover{color:#2B3AAE}
@@ -23,13 +28,14 @@ h1,h2,h3{margin:0;font-stretch:125%;font-weight:800;line-height:1.04;letter-spac
 .mnav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #E3E5EE;font-size:20px;font-weight:700;font-stretch:112%;color:#171B33;text-decoration:none}.mnav[aria-current="page"]{color:#D42A2F}
 .tab{position:relative;background:none;border:0;padding:16px 2px;margin-right:32px;font:inherit;font-size:16px;font-weight:700;color:#596079;cursor:pointer;transition:color .2s ease}.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:#D42A2F;transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}.tab:hover{color:#171B33}.tab[aria-selected="true"]{color:#0D1238}.tab[aria-selected="true"]::after{transform:scaleX(1)}
 .ph{position:relative;display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;background:#1B2360;color:#C9CDE6;font-size:13px;line-height:1.4;overflow:hidden}
-.tex{position:relative;isolation:isolate}.tex::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;will-change:background-position}
-.tex-dots::before{background-image:radial-gradient(circle,rgba(30,42,140,.26) 1.2px,transparent 1.8px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 85% 95% at 100% 0%,#000 0%,rgba(0,0,0,.25) 55%,transparent 85%);mask-image:radial-gradient(ellipse 85% 95% at 100% 0%,#000 0%,rgba(0,0,0,.25) 55%,transparent 85%);animation:dotdrift 26s linear infinite}
-.tex-dots-l::before{background-image:radial-gradient(circle,rgba(30,42,140,.28) 1.2px,transparent 1.8px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 85% 95% at 0% 100%,#000 0%,rgba(0,0,0,.25) 55%,transparent 85%);mask-image:radial-gradient(ellipse 85% 95% at 0% 100%,#000 0%,rgba(0,0,0,.25) 55%,transparent 85%);animation:dotdrift 26s linear infinite reverse}
-.tex-dots-full::before{background-image:radial-gradient(circle,rgba(30,42,140,.24) 1.2px,transparent 1.8px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);animation:dotdrift 26s linear infinite}
-.tex-lines::before{background-image:linear-gradient(rgba(174,182,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(174,182,255,.12) 1px,transparent 1px),linear-gradient(45deg,transparent calc(50% - .5px),rgba(212,42,47,.24) calc(50% - .5px),rgba(212,42,47,.24) calc(50% + .5px),transparent calc(50% + .5px));background-size:56px 56px,56px 56px,112px 112px;-webkit-mask-image:radial-gradient(ellipse 90% 110% at 92% 10%,#000 0%,rgba(0,0,0,.3) 55%,transparent 90%);mask-image:radial-gradient(ellipse 90% 110% at 92% 10%,#000 0%,rgba(0,0,0,.3) 55%,transparent 90%);animation:griddrift 48s linear infinite}
-.tex-hatch::before{background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.075) 0 1px,transparent 1px 15px);-webkit-mask-image:linear-gradient(200deg,rgba(0,0,0,.15) 10%,#000 100%);mask-image:linear-gradient(200deg,rgba(0,0,0,.15) 10%,#000 100%);animation:hatchdrift 20s linear infinite}
-@keyframes dotdrift{from{background-position:0 0}to{background-position:22px 22px}}@keyframes griddrift{from{background-position:0 0,0 0,0 0}to{background-position:56px 56px,56px 56px,112px 112px}}@keyframes hatchdrift{from{background-position:0 0}to{background-position:21.213px 0}}
+.tex{position:relative;isolation:isolate}/* Textures are still: an endless background-position drift repainted the whole section every frame and made phones lag. */
+.tex::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.tex-dots::before{background-image:radial-gradient(circle,rgba(30,42,140,.26) 1.2px,transparent 1.8px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 85% 95% at 100% 0%,#000 0%,rgba(0,0,0,.25) 55%,transparent 85%);mask-image:radial-gradient(ellipse 85% 95% at 100% 0%,#000 0%,rgba(0,0,0,.25) 55%,transparent 85%)}
+.tex-dots-l::before{background-image:radial-gradient(circle,rgba(30,42,140,.28) 1.2px,transparent 1.8px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 85% 95% at 0% 100%,#000 0%,rgba(0,0,0,.25) 55%,transparent 85%);mask-image:radial-gradient(ellipse 85% 95% at 0% 100%,#000 0%,rgba(0,0,0,.25) 55%,transparent 85%)}
+.tex-dots-full::before{background-image:radial-gradient(circle,rgba(30,42,140,.24) 1.2px,transparent 1.8px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+.tex-lines::before{background-image:linear-gradient(rgba(174,182,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(174,182,255,.12) 1px,transparent 1px),linear-gradient(45deg,transparent calc(50% - .5px),rgba(212,42,47,.24) calc(50% - .5px),rgba(212,42,47,.24) calc(50% + .5px),transparent calc(50% + .5px));background-size:56px 56px,56px 56px,112px 112px;-webkit-mask-image:radial-gradient(ellipse 90% 110% at 92% 10%,#000 0%,rgba(0,0,0,.3) 55%,transparent 90%);mask-image:radial-gradient(ellipse 90% 110% at 92% 10%,#000 0%,rgba(0,0,0,.3) 55%,transparent 90%)}
+.tex-hatch::before{background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.075) 0 1px,transparent 1px 15px);-webkit-mask-image:linear-gradient(200deg,rgba(0,0,0,.15) 10%,#000 100%);mask-image:linear-gradient(200deg,rgba(0,0,0,.15) 10%,#000 100%)}
+
 @keyframes dash{to{stroke-dashoffset:-48}}@keyframes ping{0%{r:12;opacity:.7}100%{r:34;opacity:0}}.route{animation:dash 3.2s linear infinite}@keyframes pindrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}.pin{transform-box:fill-box;transform-origin:center;animation:pindrop .7s cubic-bezier(.2,.7,.2,1) both}.ping{animation:ping 2.4s cubic-bezier(.2,.7,.2,1) infinite}
 @keyframes float{50%{transform:translateY(-10px)}}.float{animation:float 6s ease-in-out infinite}@keyframes spin{to{transform:rotate(360deg)}}.spin{transform-origin:200px 200px;animation:spin 60s linear infinite}
 .why-tile{display:flex;gap:16px;align-items:center;padding:18px 20px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);transition:background-color .25s ease,border-color .25s ease,transform .25s ease}.why-tile:hover{background:rgba(255,255,255,.07);border-color:rgba(212,42,47,.7);transform:translateY(-2px)}
@@ -145,7 +151,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
   <div style="background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid #E3E5EE">
     <div class="wrap" style="display:flex;align-items:center;gap:24px;min-height:80px">
       <a href="./" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#0D1238;margin-right:auto">
-        <img src="img/shield.webp" width="44" height="50" alt="Securicor shield logo" style="display:block;width:44px;height:auto">
+        <img src="img/shield-sm.webp" width="44" height="50" alt="Securicor shield logo" style="display:block;width:44px;height:auto">
         <span style="font-weight:800;font-stretch:118%;font-size:18px;line-height:1.05">Securicor Ethiopia<span style="display:block;font-weight:600;font-stretch:100%;font-size:12.5px;color:#596079;margin-top:3px">Vigilant &amp; Valiant</span></span>
       </a>
       <nav class="nav desk" aria-label="Main">
@@ -209,7 +215,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 <section class="tex tex-dots" style="padding:clamp(88px,10vw,144px) 0">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,104px);align-items:center">
     <div class="media reveal" style="flex:1 1 380px;aspect-ratio:4/5;max-height:640px">
-      <img src="img/p9923.webp" alt="A Securicor guard in a reflective vest saluting beside the company banner" style="width:100%;height:100%;object-fit:cover;object-position:42% 60%;display:block">
+      <img src="img/p9923.webp" srcset="img/p9923-800.webp 800w, img/p9923.webp 1536w" sizes="(max-width:600px) 660px, (max-width:1200px) 960px, 905px" loading="lazy" decoding="async" alt="A Securicor guard in a reflective vest saluting beside the company banner" style="width:100%;height:100%;object-fit:cover;object-position:42% 60%;display:block">
     </div>
     <div class="reveal" style="flex:1 1 420px">
       <h2 style="font-size:clamp(30px,3.4vw,48px)">Security, cleaning and site support from one accountable partner.</h2>
@@ -228,22 +234,22 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:clamp(20px,2.5vw,32px)">
       <a class="card reveal" href="services.html" style="flex:1 1 300px;display:flex;flex-direction:column;text-decoration:none;color:#171B33;background:#fff;border:1.5px solid rgba(30,42,140,.45);border-top:4px solid #1E2A8C;box-shadow:0 0 0 5px rgba(30,42,140,.06)">
-        <div class="media" style="aspect-ratio:4/3"><img src="img/security-shoulder-patch.webp" alt="Close-up of a security officer's uniform shoulder with an embroidered SECURITY patch" style="width:100%;height:100%;object-fit:cover;object-position:72% 50%;display:block"></div>
+        <div class="media" style="aspect-ratio:4/3"><img src="img/security-shoulder-patch.webp" srcset="img/security-shoulder-patch-800.webp 800w, img/security-shoulder-patch.webp 1920w" sizes="(max-width:1200px) 610px, 460px" loading="lazy" decoding="async" alt="Close-up of a security officer's uniform shoulder with an embroidered SECURITY patch" style="width:100%;height:100%;object-fit:cover;object-position:72% 50%;display:block"></div>
         <div style="padding:28px 28px 32px;display:flex;flex-direction:column;gap:12px;flex:1"><h3 style="font-size:24px">Security guard services</h3><p style="color:#596079;font-size:16px">Physical security and property protection for local and international staff, with security consulting for businesses.</p><span class="ul" style="margin-top:auto;align-self:flex-start;color:#1E2A8C;font-size:15.5px">View guarding services</span></div>
       </a>
       <a class="card reveal" href="services.html" style="flex:1 1 300px;display:flex;flex-direction:column;text-decoration:none;color:#171B33;background:#fff;border:1.5px solid rgba(30,42,140,.45);border-top:4px solid #1E2A8C;box-shadow:0 0 0 5px rgba(30,42,140,.06)">
-        <div class="media" style="aspect-ratio:4/3"><img src="img/cctv-camera.webp" alt="Outdoor CCTV camera mounted on a wall among leaves" style="width:100%;height:100%;object-fit:cover;object-position:58% 50%;display:block"></div>
+        <div class="media" style="aspect-ratio:4/3"><img src="img/cctv-camera.webp" srcset="img/cctv-camera-800.webp 800w, img/cctv-camera.webp 1480w" sizes="(max-width:1200px) 515px, 390px" loading="lazy" decoding="async" alt="Outdoor CCTV camera mounted on a wall among leaves" style="width:100%;height:100%;object-fit:cover;object-position:58% 50%;display:block"></div>
         <div style="padding:28px 28px 32px;display:flex;flex-direction:column;gap:12px;flex:1"><h3 style="font-size:24px">CCTV and technical security</h3><p style="color:#596079;font-size:16px">Site surveys, supply, installation, testing and commissioning of CCTV and other security equipment.</p><span class="ul" style="margin-top:auto;align-self:flex-start;color:#1E2A8C;font-size:15.5px">View CCTV services</span></div>
       </a>
       <a class="card reveal" href="services.html" style="flex:1 1 300px;display:flex;flex-direction:column;text-decoration:none;color:#171B33;background:#fff;border:1.5px solid rgba(30,42,140,.45);border-top:4px solid #1E2A8C;box-shadow:0 0 0 5px rgba(30,42,140,.06)">
-        <div class="media" style="aspect-ratio:4/3"><img src="img/p9929.webp" alt="A Securicor cleaning team member with cleaning equipment" style="width:100%;height:100%;object-fit:cover;object-position:45% 60%;display:block"></div>
+        <div class="media" style="aspect-ratio:4/3"><img src="img/p9929.webp" srcset="img/p9929-800.webp 800w, img/p9929.webp 1536w" sizes="(max-width:600px) 395px, (max-width:1200px) 1060px, 390px" loading="lazy" decoding="async" alt="A Securicor cleaning team member with cleaning equipment" style="width:100%;height:100%;object-fit:cover;object-position:45% 60%;display:block"></div>
         <div style="padding:28px 28px 32px;display:flex;flex-direction:column;gap:12px;flex:1"><h3 style="font-size:24px">Cleaning and operational support</h3><p style="color:#596079;font-size:16px">Professional cleaning plus the everyday operational staff your site depends on, from drivers to switchboard operators.</p><span class="ul" style="margin-top:auto;align-self:flex-start;color:#1E2A8C;font-size:15.5px">View cleaning and support</span></div>
       </a>
     </div>
   </div>
 </section>
 
-<section class="tex tex-dots" style="padding:clamp(88px,10vw,144px) 0 clamp(72px,8vw,112px)">
+<section class="tex tex-dots is-off" style="padding:clamp(88px,10vw,144px) 0 clamp(72px,8vw,112px)">
   <div class="wrap reveal" style="display:flex;flex-wrap:wrap;gap:20px 64px;align-items:center;margin-bottom:48px">
     <h2 style="flex:1 1 360px;font-size:clamp(30px,3.4vw,48px)">Trusted by the organisations that can least afford a lapse</h2>
     <p style="flex:1 1 420px;font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:#596079">Embassies, UN agencies, NGOs and leading companies have relied on Securicor to protect their people, property and premises.</p>
@@ -426,7 +432,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
   </div>
 </section>
 
-<section class="tex tex-dots-full" style="padding:clamp(88px,10vw,144px) 0">
+<section class="tex tex-dots-full is-off" style="padding:clamp(88px,10vw,144px) 0">
   <div class="wrap">
   <div class="reveal" style="background:#fff;border:1px solid #E3E5EE;border-top:4px solid #1E2A8C;border-radius:20px;box-shadow:0 40px 80px -48px rgba(13,18,56,.35);padding:clamp(28px,4.5vw,64px)">
     <div class="reveal" style="display:flex;flex-wrap:wrap;gap:20px 64px;align-items:flex-end;margin-bottom:48px">
@@ -472,7 +478,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
       <p style="font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:#596079;margin-top:24px">Mr. Moges W/Giorgis founded Securicor after a career as a senior officer of the Ethiopian Defence Force, with command experience in special operations, intelligence, hijacking response and the training of elite units.</p>
       <div style="margin-top:36px"><a class="btn btn-blue" href="founders.html">Meet our founder</a></div>
     </div>
-    <div class="media reveal" style="flex:1 1 380px;aspect-ratio:4/5;max-height:600px;border-bottom:6px solid #D42A2F"><img src="img/p9800.webp" alt="Three Securicor guards in high-visibility vests saluting in front of the company's vehicle fleet" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:72% 70%;display:block"></div>
+    <div class="media reveal" style="flex:1 1 380px;aspect-ratio:4/5;max-height:600px;border-bottom:6px solid #D42A2F"><img src="img/p9800.webp" srcset="img/p9800-800.webp 800w, img/p9800.webp 1536w" sizes="(max-width:600px) 565px, (max-width:1200px) 900px, 825px" decoding="async" alt="Three Securicor guards in high-visibility vests saluting in front of the company's vehicle fleet" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:72% 70%;display:block"></div>
   </div>
   </div>
 </section>
@@ -498,7 +504,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
   <div class="wrap foot-grid" style="padding-top:64px;padding-bottom:56px">
     <div class="foot-brand">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
-        <img src="img/shield.webp" width="52" height="59" alt="Securicor shield logo" style="display:block;width:52px;height:auto">
+        <img src="img/shield-sm.webp" width="52" height="59" alt="Securicor shield logo" style="display:block;width:52px;height:auto">
         <b style="color:#fff;font-stretch:118%;font-size:19px;line-height:1.1">Securicor Ethiopia P.L.C<span style="display:block;font-weight:600;font-stretch:100%;font-size:13px;color:#AEB6E8;margin-top:3px">Vigilant &amp; Valiant</span></b>
       </div>
       <p style="max-width:36ch">Security, technical security and facility services. Licensed in Ethiopia since 1990 E.C.</p>
@@ -531,7 +537,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
   <div style="background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid #E3E5EE">
     <div class="wrap" style="display:flex;align-items:center;gap:24px;min-height:80px">
       <a href="./" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#0D1238;margin-right:auto">
-        <img src="img/shield.webp" width="44" height="50" alt="Securicor shield logo" style="display:block;width:44px;height:auto">
+        <img src="img/shield-sm.webp" width="44" height="50" alt="Securicor shield logo" style="display:block;width:44px;height:auto">
         <span style="font-weight:800;font-stretch:118%;font-size:18px;line-height:1.05">Securicor Ethiopia<span style="display:block;font-weight:600;font-stretch:100%;font-size:12.5px;color:#596079;margin-top:3px">Vigilant &amp; Valiant</span></span>
       </a>
       <nav class="nav desk" aria-label="Main">
@@ -606,7 +612,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 <section class="tex tex-dots" style="padding:clamp(88px,10vw,144px) 0">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,104px);align-items:center">
     <div class="media reveal" style="flex:1 1 380px;aspect-ratio:4/5;max-height:640px">
-      <img src="img/p9923.webp" alt="A Securicor guard in a reflective vest saluting beside the company banner" style="width:100%;height:100%;object-fit:cover;object-position:42% 60%;display:block">
+      <img src="img/p9923.webp" srcset="img/p9923-800.webp 800w, img/p9923.webp 1536w" sizes="(max-width:600px) 660px, (max-width:1200px) 960px, 905px" loading="lazy" decoding="async" alt="A Securicor guard in a reflective vest saluting beside the company banner" style="width:100%;height:100%;object-fit:cover;object-position:42% 60%;display:block">
     </div>
     <div class="reveal" style="flex:1 1 420px">
       <h2 style="font-size:clamp(30px,3.4vw,48px)">Security, cleaning and site support from one accountable partner.</h2>
@@ -625,15 +631,15 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:clamp(20px,2.5vw,32px)">
       <a class="card reveal" href="services.html" style="flex:1 1 300px;display:flex;flex-direction:column;text-decoration:none;color:#171B33;background:#fff;border:1.5px solid rgba(30,42,140,.45);border-top:4px solid #1E2A8C;box-shadow:0 0 0 5px rgba(30,42,140,.06)">
-        <div class="media" style="aspect-ratio:4/3"><img src="img/security-shoulder-patch.webp" alt="Close-up of a security officer's uniform shoulder with an embroidered SECURITY patch" style="width:100%;height:100%;object-fit:cover;object-position:72% 50%;display:block"></div>
+        <div class="media" style="aspect-ratio:4/3"><img src="img/security-shoulder-patch.webp" srcset="img/security-shoulder-patch-800.webp 800w, img/security-shoulder-patch.webp 1920w" sizes="(max-width:1200px) 610px, 460px" loading="lazy" decoding="async" alt="Close-up of a security officer's uniform shoulder with an embroidered SECURITY patch" style="width:100%;height:100%;object-fit:cover;object-position:72% 50%;display:block"></div>
         <div style="padding:28px 28px 32px;display:flex;flex-direction:column;gap:12px;flex:1"><h3 style="font-size:24px">Security guard services</h3><p style="color:#596079;font-size:16px">Physical security and property protection for local and international staff, with security consulting for businesses.</p><span class="ul" style="margin-top:auto;align-self:flex-start;color:#1E2A8C;font-size:15.5px">View guarding services</span></div>
       </a>
       <a class="card reveal" href="services.html" style="flex:1 1 300px;display:flex;flex-direction:column;text-decoration:none;color:#171B33;background:#fff;border:1.5px solid rgba(30,42,140,.45);border-top:4px solid #1E2A8C;box-shadow:0 0 0 5px rgba(30,42,140,.06)">
-        <div class="media" style="aspect-ratio:4/3"><img src="img/cctv-camera.webp" alt="Outdoor CCTV camera mounted on a wall among leaves" style="width:100%;height:100%;object-fit:cover;object-position:58% 50%;display:block"></div>
+        <div class="media" style="aspect-ratio:4/3"><img src="img/cctv-camera.webp" srcset="img/cctv-camera-800.webp 800w, img/cctv-camera.webp 1480w" sizes="(max-width:1200px) 515px, 390px" loading="lazy" decoding="async" alt="Outdoor CCTV camera mounted on a wall among leaves" style="width:100%;height:100%;object-fit:cover;object-position:58% 50%;display:block"></div>
         <div style="padding:28px 28px 32px;display:flex;flex-direction:column;gap:12px;flex:1"><h3 style="font-size:24px">CCTV and technical security</h3><p style="color:#596079;font-size:16px">Site surveys, supply, installation, testing and commissioning of CCTV and other security equipment.</p><span class="ul" style="margin-top:auto;align-self:flex-start;color:#1E2A8C;font-size:15.5px">View CCTV services</span></div>
       </a>
       <a class="card reveal" href="services.html" style="flex:1 1 300px;display:flex;flex-direction:column;text-decoration:none;color:#171B33;background:#fff;border:1.5px solid rgba(30,42,140,.45);border-top:4px solid #1E2A8C;box-shadow:0 0 0 5px rgba(30,42,140,.06)">
-        <div class="media" style="aspect-ratio:4/3"><img src="img/p9929.webp" alt="A Securicor cleaning team member with cleaning equipment" style="width:100%;height:100%;object-fit:cover;object-position:45% 60%;display:block"></div>
+        <div class="media" style="aspect-ratio:4/3"><img src="img/p9929.webp" srcset="img/p9929-800.webp 800w, img/p9929.webp 1536w" sizes="(max-width:600px) 395px, (max-width:1200px) 1060px, 390px" loading="lazy" decoding="async" alt="A Securicor cleaning team member with cleaning equipment" style="width:100%;height:100%;object-fit:cover;object-position:45% 60%;display:block"></div>
         <div style="padding:28px 28px 32px;display:flex;flex-direction:column;gap:12px;flex:1"><h3 style="font-size:24px">Cleaning and operational support</h3><p style="color:#596079;font-size:16px">Professional cleaning plus the everyday operational staff your site depends on, from drivers to switchboard operators.</p><span class="ul" style="margin-top:auto;align-self:flex-start;color:#1E2A8C;font-size:15.5px">View cleaning and support</span></div>
       </a>
     </div>
@@ -733,7 +739,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
       <p style="font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:#596079;margin-top:24px">Mr. Moges W/Giorgis founded Securicor after a career as a senior officer of the Ethiopian Defence Force, with command experience in special operations, intelligence, hijacking response and the training of elite units.</p>
       <div style="margin-top:36px"><a class="btn btn-blue" href="founders.html">Meet our founder</a></div>
     </div>
-    <div class="media reveal" style="flex:1 1 380px;aspect-ratio:4/5;max-height:600px;border-bottom:6px solid #D42A2F"><img src="img/p9800.webp" alt="Three Securicor guards in high-visibility vests saluting in front of the company's vehicle fleet" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:72% 70%;display:block"></div>
+    <div class="media reveal" style="flex:1 1 380px;aspect-ratio:4/5;max-height:600px;border-bottom:6px solid #D42A2F"><img src="img/p9800.webp" srcset="img/p9800-800.webp 800w, img/p9800.webp 1536w" sizes="(max-width:600px) 565px, (max-width:1200px) 900px, 825px" decoding="async" alt="Three Securicor guards in high-visibility vests saluting in front of the company's vehicle fleet" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:72% 70%;display:block"></div>
   </div>
   </div>
 </section>
@@ -759,7 +765,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
   <div class="wrap foot-grid" style="padding-top:64px;padding-bottom:56px">
     <div class="foot-brand">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
-        <img src="img/shield.webp" width="52" height="59" alt="Securicor shield logo" style="display:block;width:52px;height:auto">
+        <img src="img/shield-sm.webp" width="52" height="59" alt="Securicor shield logo" style="display:block;width:52px;height:auto">
         <b style="color:#fff;font-stretch:118%;font-size:19px;line-height:1.1">Securicor Ethiopia P.L.C<span style="display:block;font-weight:600;font-stretch:100%;font-size:13px;color:#AEB6E8;margin-top:3px">Vigilant &amp; Valiant</span></b>
       </div>
       <p style="max-width:36ch">Security, technical security and facility services. Licensed in Ethiopia since 1990 E.C.</p>
@@ -785,7 +791,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 16px)}
 </footer>
 
 </div></template>
-<script src="site.js"></script>
+<script src="site.js?v=3a7a9f7234"></script>
 <script>
 class Component extends DCLogic {
   constructor(props) {

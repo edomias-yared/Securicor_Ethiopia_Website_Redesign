@@ -59,5 +59,21 @@ class DCLogic {
     const tpl = document.getElementById('page-template'), root = document.getElementById('page'), app = new Component({});
     app.update = () => { const d = tpl.content.cloneNode(false); expand([...tpl.content.childNodes], app.renderVals(), d, ''); morph(root, d); };
     app.update();
+    const reapply = pauseOffscreen(root);
+    const render = app.update;
+    app.update = () => { render(); reapply(); }; // morph resets class attributes to the template's
   };
+  // Endless decorative animations (map routes and pulse, compass ring, logo marquee) keep the
+  // browser repainting even when nobody can see them. Pause them while their section is off screen.
+  function pauseOffscreen(root) {
+    if (!('IntersectionObserver' in window)) return () => {};
+    const css = document.createElement('style');
+    css.textContent = '.is-off .route,.is-off .ping,.is-off .spin,.is-off .float,.is-off .marquee{animation-play-state:paused}';
+    document.head.appendChild(css);
+    const off = new Map();
+    const apply = (s) => s.classList.toggle('is-off', off.get(s) === true);
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { off.set(e.target, !e.isIntersecting); apply(e.target); }), { rootMargin: '200px 0px' });
+    root.querySelectorAll('section, footer').forEach((s) => { if (s.querySelector('.route,.ping,.spin,.float,.marquee')) io.observe(s); });
+    return () => off.forEach((_, s) => apply(s));
+  }
 })();

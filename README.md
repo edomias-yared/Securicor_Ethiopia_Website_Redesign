@@ -28,6 +28,9 @@ pip install playwright && python3 -m playwright install chromium
 python3 tools/build-website.py
 ```
 
+### Performance
+The pages are built for a fast first visit on a phone: the Archivo font is served from `website/fonts/` and preloaded (no Google Fonts connections), photos load lazily with an 800px copy for smaller screens, the header logo uses a small file, and endless decorative animations pause when their section is off screen. Background textures are still on purpose: animating them repainted whole sections every frame. `vercel.json` sets long cache lifetimes for fonts, `site.js` (versioned by the build) and images.
+
 ### QA checks
 Serve the site with `python3 -m http.server 4600 -d website`, then:
 ```
